@@ -1,0 +1,221 @@
+/* Personal layout: generous portrait, readable copy, and a right-aligned menu. */
+html {
+  font-size: 100%;
+}
+
+body {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.masthead__inner-wrap,
+#main {
+  max-width: 1200px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.masthead__inner-wrap {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.masthead__menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-title {
+  flex-shrink: 0;
+  color: var(--global-masthead-link-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.greedy-nav {
+  flex: 1;
+  min-width: 0;
+
+  .visible-links {
+    margin-left: auto;
+
+    li:first-child {
+      font-weight: 500;
+      text-wrap: nowrap;
+    }
+  }
+
+  a {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+}
+
+#main {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem 4rem;
+  margin-top: 4rem;
+
+  // The theme's clearfix pseudo-elements must not occupy grid cells.
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  > .page,
+  > .archive {
+    float: none;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  > .page:only-child,
+  > .archive:only-child {
+    grid-column: 1 / -1;
+  }
+
+  > .page__related {
+    grid-column: 2;
+  }
+}
+
+.sidebar {
+  position: static;
+  float: none;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0;
+  // Greedy navigation sets this inline for the theme's old fixed sidebar.
+  padding-top: 0 !important;
+  padding-right: 0;
+  overflow: visible;
+
+  .author__avatar {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      aspect-ratio: auto;
+      border-radius: 4px;
+    }
+  }
+
+  .author__content {
+    display: block;
+    padding: 0;
+  }
+
+  .author__name {
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .author__urls-wrapper {
+    display: block;
+    margin-top: 1.25rem;
+    cursor: default;
+
+    button {
+      display: none;
+    }
+  }
+
+  .author__urls {
+    display: block !important;
+    position: static;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    li {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .author__desktop {
+    display: block;
+  }
+}
+
+.page__title {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.home {
+  .author__name {
+    display: none;
+  }
+
+  .page__content {
+    font-size: 1.25rem;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 767px) {
+  .masthead__inner-wrap,
+  #main {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .masthead__menu {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .site-title {
+    width: 100%;
+  }
+
+  .greedy-nav {
+    flex-basis: 100%;
+
+    a {
+      margin-left: 0.65rem;
+      margin-right: 0.65rem;
+      font-size: 1rem;
+    }
+  }
+
+  #main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    margin-top: 2.5rem;
+
+    > .page__related {
+      grid-column: 1;
+    }
+  }
+
+  .home .page__content {
+    font-size: 1.125rem;
+  }
+}

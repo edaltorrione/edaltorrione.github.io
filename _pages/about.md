@@ -1,6 +1,7 @@
 ---
 permalink: /
-title: "About"
+title: "Elena Dal Torrione"
+body_class: home
 layout: single
 author_profile: true
 redirect_from: 
