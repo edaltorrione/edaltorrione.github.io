@@ -19,6 +19,7 @@ body {
 .masthead__inner-wrap {
   padding-top: 1rem;
   padding-bottom: 1rem;
+  font-family: $sans-serif;
 }
 
 .masthead__menu {
@@ -30,7 +31,8 @@ body {
 .site-title {
   flex-shrink: 0;
   color: var(--global-masthead-link-color);
-  font-size: 1.125rem;
+  font-family: $header-font-family;
+  font-size: 1.375rem;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
@@ -173,6 +175,10 @@ body {
   font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.2;
+}
+
+.page__content {
+  font-family: $serif;
 }
 
 .home {
