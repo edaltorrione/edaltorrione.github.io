@@ -4,7 +4,7 @@ html {
 }
 
 body {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
@@ -49,7 +49,7 @@ body {
   }
 
   a {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 500;
   }
 }
@@ -97,6 +97,13 @@ body {
   padding-top: 0 !important;
   padding-right: 0;
   overflow: visible;
+
+  p,
+  li,
+  .author__name,
+  .author__urls-wrapper {
+    font-family: $global-font-family;
+  }
 
   .author__avatar {
     display: block;
@@ -148,7 +155,7 @@ body {
     }
 
     li {
-      font-size: 0.9375rem;
+      font-size: 1rem;
       line-height: 1.65;
       white-space: normal;
       overflow-wrap: anywhere;
@@ -174,7 +181,7 @@ body {
   }
 
   .page__content {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
     line-height: 1.8;
   }
 }
@@ -216,6 +223,6 @@ body {
   }
 
   .home .page__content {
-    font-size: 1.125rem;
+    font-size: 1.25rem;
   }
 }
