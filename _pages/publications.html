@@ -13,14 +13,47 @@ author_profile: true
 .research-papers .paper-summary { font-size: 0.95em; }
 .research-papers .paper-status { font-size: 0.9em; }
 .research-papers .paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5em;
   margin-top: 0.75em;
   font-size: 0.85em;
   font-weight: 600;
 }
+.research-papers .paper-links > a,
+.research-papers .paper-links > span { margin-right: 0.5em; }
+.research-papers .paper-abstract { display: inline; }
+.research-papers .paper-abstract:not([open]) .abstract-text { display: none; }
+.research-papers .paper-abstract summary {
+  display: inline-block;
+  color: var(--global-link-color);
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.research-papers .paper-abstract summary::-webkit-details-marker { display: none; }
+.research-papers .paper-abstract summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.35em;
+  height: 0.35em;
+  margin-left: 0.5em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+  vertical-align: 0.1em;
+}
+.research-papers .paper-abstract[open] summary::after { transform: rotate(45deg); }
+.research-papers .paper-abstract summary:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 4px;
+}
+.research-papers .abstract-text {
+  min-width: 0;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.research-papers .abstract-text p { margin: 0; }
 </style>
 
 <h2>Working papers</h2>
@@ -31,31 +64,46 @@ author_profile: true
 <p>With <a href="https://www.chanpark.net/">C. Park</a> and <a href="https://ysph.yale.edu/profile/laura-forastiere/">L. Forastiere</a>.</p>
 <p class="paper-status"><time datetime="2026-11-17">November 2026</time> &middot; <strong>Job Market Paper</strong></p>
 <p class="paper-summary">We develop an approach to learning welfare-maximizing treatment policies under heterogeneous network interference, allowing spillovers beyond immediate neighbors.</p>
-<p class="paper-links">
+<div class="paper-links">
   <a href="{{ '/files/Optimal_Plugin_Policies.pdf' | relative_url }}">PDF</a>
-</p></li>
+  <span aria-hidden="true">&middot;</span>
+  <details class="paper-abstract">
+    <summary>Abstract</summary>
+    <div class="abstract-text"><p>We study optimal treatment allocation under heterogeneous network interference, where the treatment of one individual may affect the outcome of other connected individuals. Without interference, welfare-maximizing treatment policies assign treatment according to the sign of the conditional average treatment effects. Under interference, however, no analogous simple rule is generally available. We identify the causal estimands relevant for optimal treatment choice by exploiting an exact polynomial representation of welfare in treatment probabilities, valid under arbitrary interference. We derive optimality conditions and show that stochastic policies can be optimal and strictly outperform deterministic ones in this setting. To learn such optimal policies from a single experiment on the network, we introduce an assumption of "Polynomial Approximate Neighborhood Interference," which allows interference to extend beyond any fixed network neighborhood while decaying with network distance. We propose Local-SNIPE, a nonparametric estimator for the welfare polynomial coefficients that accommodates such interference. We establish vanishing regret for the resulting plug-in policy estimator. Applying our method to a weather-insurance experiment in rural China, we find that accounting for heterogeneous interference leads to higher welfare than policies that ignore interference or assume anonymous interactions.</p></div>
+  </details>
+</div></li>
 
 <li><h3>Regression Discontinuity Designs Under Interference</h3>
 <p>With <a href="https://tiziardui.github.io/">T. Arduini</a> and <a href="https://ysph.yale.edu/profile/laura-forastiere/">L. Forastiere</a>.</p>
 <p class="paper-status"><time datetime="2026-09">September 2026</time> &middot; Conditionally accepted at <em>Quantitative Economics</em>.</p>
 <p class="paper-summary">We develop a methodological framework to estimate direct and spillover causal effects in regression discontinuity designs when units interact through a network.</p>
-<p class="paper-links">
+<div class="paper-links">
   <a href="{{ '/files/RDD_interf.pdf' | relative_url }}">PDF</a>
   <span aria-hidden="true">&middot;</span>
   <a href="https://arxiv.org/abs/2410.02727">arXiv</a>
   <span aria-hidden="true">&middot;</span>
   <a href="https://github.com/edaltorrione/rddinterf">Software</a>
-</p></li>
+  <span aria-hidden="true">&middot;</span>
+  <details class="paper-abstract">
+    <summary>Abstract</summary>
+    <div class="abstract-text"><p>We extend the continuity-based framework to Regression Discontinuity Designs (RDDs) to identify and estimate causal effects under interference when units are connected through a network. Assignment to an "effective treatment," combining the individual treatment and a summary of neighbors' treatments, is determined by the unit's score and those of interfering units, yielding a multi-score RDD with complex, multidimensional boundaries. We characterize these boundaries and derive assumptions to identify boundary causal effects. We develop a distance-based nonparametric estimator and establish its asymptotic properties under restrictions on the network degree distribution. We show that while direct effects converge at the standard rate, the rate for indirect effects depends on the number of scores fixed at the cutoff. Finally, we propose a variance estimator accounting for network correlation and apply our method to PROGRESA data to estimate the direct and indirect effects of cash transfers on school attendance.</p></div>
+  </details>
+</div></li>
 
 <li><h3>Constrained Stochastic Policy Targeting under Heterogeneous Partial Interference</h3>
 <p>With <a href="https://www.chanpark.net/">C. Park</a> and <a href="https://ysph.yale.edu/profile/laura-forastiere/">L. Forastiere</a>.</p>
 <p class="paper-status"><time datetime="2026-11-13">November 2026</time></p>
 <p class="paper-summary">We propose a method to learn individualized stochastic treatment policies under partial interference that achieve an outcome target while minimizing treatment.</p>
-<p class="paper-links">
+<div class="paper-links">
   <a href="{{ '/files/Constrained_Stochastic_Policy_Targeting.pdf' | relative_url }}">PDF</a>
   <span aria-hidden="true">&middot;</span>
   <a href="https://arxiv.org/pdf/2611.18444">arXiv</a>
-</p></li>
+  <span aria-hidden="true">&middot;</span>
+  <details class="paper-abstract">
+    <summary>Abstract</summary>
+    <div class="abstract-text"><p>Under heterogeneous interference, treating individuals with particular characteristics affects the population average outcome through their heterogeneous direct response to treatment and indirect effect on others, creating opportunities for efficient policy design. For instance, policymakers may minimize resource use by vaccinating individuals identified as superspreaders to achieve a target reduction in disease incidence. In such setting, we first study the problem of learning individualized stochastic treatment policies that minimize population average treatment probability subject to a prespecified outcome target. We propose an estimation approach based on a smooth surrogate for constraint violations and interference-aware inverse-probability-weighting or self-normalized estimators of the population average outcome, and establish finite-sample regret guarantees for both estimators. We also consider the complementary problem of maximizing the population average outcome subject to a constraint on average treatment probability. We apply the proposed methodology to a Colombian conditional cash transfer program aimed at improving school attendance. The application demonstrates that accounting for interference and individualizing treatment probabilities can reduce resource use relative to policies that ignore interference or impose homogeneous treatment probabilities.</p></div>
+  </details>
+</div></li>
 
 </ul>
 
