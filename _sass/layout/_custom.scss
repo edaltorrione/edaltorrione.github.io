@@ -7,7 +7,7 @@ html {
   --type-secondary: #3e434c;
   --type-rule: #ece8e1;
   --type-underline: #b9c4d4;
-  --type-year: #8a6a2f;
+  --type-year: #3f6f6b;
 }
 
 :root:not([data-theme="dark"]) {
@@ -24,7 +24,7 @@ html[data-theme="dark"] {
   --type-secondary: var(--global-text-color);
   --type-rule: var(--global-border-color);
   --type-underline: currentColor;
-  --type-year: var(--global-text-color-light);
+  --type-year: #a7cbc6;
 }
 
 body {
