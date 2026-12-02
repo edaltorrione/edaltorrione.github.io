@@ -8,7 +8,10 @@ redirect_from:
   - /about/
   - /about.html
 ---
+<p style="color: #6b7280; margin-top: -0.6em; margin-bottom: 1.6em;">Postdoctoral Associate, Yale University</p>
 
-I am a Postdoctoral Associate in the Department of Biostatistics at the Yale School of Public Health, working with Prof. Forastiere. My research focuses on developing methodologies for causal inference and policy evaluation, especially in settings involving clustered and network data. Currently, I am developing estimation methods for optimal treatment allocation strategies with interference among individuals.
+I am an econometrician working on causal inference and policy learning. My research focuses on developing methods to estimate the causal impact of policy interventions and inform their design, especially in settings where individuals interact within groups or through social and economic networks. My work is motivated by empirical questions across economics and the social sciences, including development, education, and health.
 
-Before joining Yale, I obtained my PhD in Economics and Finance from the University of Rome Tor Vergata, advised by Prof. Arduini.
+Prior to joining Yale, I received my Ph.D. in Economics and Finance from the University of Rome Tor Vergata in 2024.                                                                                                                                                                                            This fall, I am visiting the Department of Economics at Harvard University.
+
+<span style="font-weight: 600;">I am on the 2026–2027 academic job market.</span>
